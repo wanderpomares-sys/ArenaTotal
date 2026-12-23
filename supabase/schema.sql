@@ -145,3 +145,13 @@ alter publication supabase_realtime add table public.at_registros, public.at_mem
 -- end $$;
 -- revoke all on function public.at_apagar_minha_conta() from public, anon;
 -- grant execute on function public.at_apagar_minha_conta() to authenticated;
+
+-- PIN de segurança do dono (cifrado com bcrypt) e Resetar tudo
+create table public.at_seguranca(
+  arena_id uuid primary key references public.at_arenas(id) on delete cascade,
+  pin_hash text not null, erros int not null default 0, bloqueado_ate timestamptz, atualizado timestamptz not null default now());
+alter table public.at_seguranca enable row level security; -- sem políticas: só as funções mexem
+create function public.at_tem_pin(a uuid) returns boolean language sql stable security definer set search_path=public as $$
+  select public.at_papel(a)='dono' and exists(select 1 from public.at_seguranca where arena_id=a) $$;
+-- at_confere_pin2 (5 erros bloqueiam 15 min), at_definir_pin2 (só dono, 6 números, pede o atual para trocar)
+-- e at_resetar2 (só dono, nome da arena + PIN; marca todos os registros como apagados): ver migração at_pin_v2_com_bloqueio

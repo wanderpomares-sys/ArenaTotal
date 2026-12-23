@@ -155,6 +155,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style id="arena-premium">
+.exb{display:flex;align-items:center;gap:12px;border:1.5px dashed color-mix(in srgb,#B45309 55%,var(--line));background:color-mix(in srgb,#F59E0B 12%,var(--card))!important}.exb .exi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:#B45309;color:#fff}.exb .s{color:var(--mut);font-size:12.5px;margin-top:2px}@media(max-width:560px){.exb{flex-wrap:wrap}.exb .btn{width:100%}}
 .logo{overflow:hidden;padding:0}.logo img{width:100%;height:100%;display:block;object-fit:cover}
 /* Arena Total Premium — "Noite de jogo na arena"
    Identidade: pôr do sol na areia (laranja da marca) + grafite profundo
@@ -451,7 +452,6 @@ function exemplo(){
   const l3={id:'l3',esp:'e2',nome:'Pro Beach Store',ativ:'Artigos esportivos',resp:'Ricardo Lemos',doc:'45.123.987/0001-55',fone:'(11) 95555-8877',valor:2600,dia:20,ini:iso(addD(hoje,-347)),fim:'',indice:'Fixo',pct:6,multa:2,juros:1,cobrarDe:addM(mA,-5),pg:pgs(5,2600,20),hist:[],ativo:true};
   S.locacoes=[l1,l2,l3];
   S.clientes=nomes.map((n,i)=>({id:'k'+i,nome:n,fone:'(11) 9'+(7100+i*53)+'-'+(2000+i*77)}));tk=[];
-  save();render();toast('Exemplo carregado: a Arena Sol Mogi está cheia de dados');
 }
 
 const plano=id=>S.planos.find(p=>p.id===id)||{nome:'Sem plano',valor:0};
@@ -467,14 +467,14 @@ const dataBR=s=>{const d=new Date(s+'T12:00');return d.toLocaleDateString('pt-BR
 const V={};
 V.inicio=()=>{
   if(!S.mods.length&&!gestor())return `<div class="card empty"><h3 style="justify-content:center">Tudo pronto para começar</h3><div>O dono da arena ainda não ativou os esportes. Assim que ativar, tudo aparece aqui.</div></div>`;
-  if(!S.mods.length)return `<div class="card"><h3>Bem-vindo ao Arena Total. Que esportes a sua arena tem?</h3><div class="s" style="color:var(--mut)">Ative um módulo ou todos. Dá para mudar depois na engrenagem do topo.</div>${modCards()}${MODO==='local'?'<div class="btns" style="margin-top:12px"><button class="btn ghost full" data-ex>Ver exemplo com tudo preenchido</button></div>':''}</div>`;
+  if(!S.mods.length)return `<div class="card"><h3>Bem-vindo ao Arena Total. Que esportes a sua arena tem?</h3><div class="s" style="color:var(--mut)">Ative um módulo ou todos. Dá para mudar depois na engrenagem do topo.</div>${modCards()}</div>`;
   const r=resDia(HOJE),tot=QA().length*HORAS.length,ocup=tot?Math.round(r.length/tot*100):0;
   const ent=S.caixa.filter(c=>c.dia===HOJE&&!c.sai).reduce((a,c)=>a+c.valor,0);
   const pend=r.filter(x=>!x.pago&&!x.aula);
   const atras=S.alunos.filter(a=>stAluno(a).d<0);
   const hAgora=new Date().getHours();
   const prox=r.filter(x=>x.hora>=hAgora).sort((a,b)=>a.hora-b.hora||a.quadra.localeCompare(b.quadra)).slice(0,3);
-  if(!S.reservas.length&&!S.alunos.length)return vazioBox('A arena ainda está sem dados.','Toque em Exemplo no topo para ver tudo preenchido, ou comece pela primeira reserva.','novaReserva','Nova reserva');
+  if(!S.reservas.length&&!S.alunos.length)return vazioBox('A arena ainda está sem dados.','Comece pela primeira reserva. Os alunos, o caixa e o bar vêm logo depois.','novaReserva','Nova reserva');
   return `<div class="fil" style="margin-bottom:12px">${S.mods.map(mb).join('')}<button class="mb" style="--m:#475569" data-a="modulos">Módulos</button></div><div class="kpis">
    <div class="kpi" style="--k:#2563EB"><b>${ocup}%</b><span>ocupação hoje</span></div>
    <div class="kpi" style="--k:#15803D"><b>${brl(ent)}</b><span>entrou no caixa</span></div>
@@ -623,7 +623,7 @@ async function indice12(ind){const s={IPCA:433,'IGP-M':189}[ind];if(!s)return nu
   return(j.reduce((a,x)=>a*(1+parseFloat(String(x.valor).replace(',','.'))/100),1)-1)*100}catch(e){return null}}
 V.locacoes=()=>{
   S.espacos=S.espacos||[];S.locacoes=S.locacoes||[];const ger=gestor();
-  if(!S.espacos.length&&!S.locacoes.length)return `<div class="card empty"><div class="n" style="font-size:18px;color:var(--ink)">Nenhum espaço alugado ainda.</div><div>Cadastre os espaços que a arena aluga para comércios de fora, como quiosque, loja, sala ou área do food truck, e o contrato de cada um. O app mostra a cobrança de cada mês, avisa atraso e reajuste, e o valor recebido entra no caixa.</div><div class="btns" style="justify-content:center">${ger?`<button class="btn main" data-a="novoEspaco">${svg('plus')} Cadastrar espaço</button>`:''}${MODO==='local'?'<button class="btn ghost" data-ex>Ver exemplo</button>':''}</div></div><p class="note">Comércio da própria arena entra em Vendas, como ponto de venda.</p>`;
+  if(!S.espacos.length&&!S.locacoes.length)return `<div class="card empty"><div class="n" style="font-size:18px;color:var(--ink)">Nenhum espaço alugado ainda.</div><div>Cadastre os espaços que a arena aluga para comércios de fora, como quiosque, loja, sala ou área do food truck, e o contrato de cada um. O app mostra a cobrança de cada mês, avisa atraso e reajuste, e o valor recebido entra no caixa.</div><div class="btns" style="justify-content:center">${ger?`<button class="btn main" data-a="novoEspaco">${svg('plus')} Cadastrar espaço</button>`:''}</div></div><p class="note">Comércio da própria arena entra em Vendas, como ponto de venda.</p>`;
   const at=S.locacoes.filter(l=>l.ativo),mes=compDe(HOJE),ab=cobrancasAbertas(),atr=ab.filter(x=>x.d<0);
   const mensal=at.reduce((a,l)=>a+(+l.valor||0),0),receb=S.locacoes.flatMap(l=>Object.values(l.pg||{})).filter(p=>p.d&&p.d.startsWith(mes)).reduce((a,p)=>a+(+p.v||0),0);
   const ocup=S.espacos.filter(e=>at.some(l=>l.esp===e.id)).length;
@@ -641,6 +641,34 @@ V.locacoes=()=>{
   ${ger?`<button class="btn main full" data-a="novoContrato">${svg('plus')} Novo contrato</button>`:''}
   <p class="note">Cada pagamento entra no Caixa como Locação de espaço. Comércio da própria arena fica em Vendas, como ponto de venda.</p>
   </div></div>`};
+
+// ---------- Exemplos, backup e resetar ----------
+const COLS_ALL=()=>[...new Set(Object.values(COLS))];
+const hasEx=()=>COLS_ALL().some(c=>(S[c]||[]).some(x=>x&&x.ex));
+const contaRegs=()=>COLS_ALL().reduce((a,c)=>a+(S[c]||[]).length,0);
+function carregaExemplos(){const cur=S;exemplo();const E=S;S=cur;
+  for(const c of COLS_ALL()){const L=E[c]||[];if(!L.length)continue;L.forEach(x=>{x.ex=true});const ids=new Set(L.map(x=>String(x.id)));S[c]=[...L,...(S[c]||[]).filter(x=>!ids.has(String(x.id)))]}
+  S.mods=[...new Set([...(S.mods||[]),...E.mods])];
+  if(!S.cx||!S.cx.aberto)S.cx=Object.assign({},E.cx,{ex:true});
+  if(MODO==='local'){S.arena=E.arena;S.equipe=E.equipe;S.codigo=E.codigo}
+  S.ex='on';tk=[];save();render();toast('Carreguei dados de exemplo para você conhecer o app')}
+function bannerEx(){if(!hasEx())return '';return `<div class="card exb"><div class="exi">${svg('ok',18)}</div><div class="grow"><b>Você está vendo dados de exemplo</b><div class="s">${gestor()?'Explore à vontade. Quando quiser começar com os dados da sua arena, exclua os exemplos. O que você cadastrou fica.':'O dono da arena apaga os exemplos quando for começar.'}</div></div>${gestor()?'<button class="btn main sm" data-a="excluirEx">Excluir exemplos</button>':''}</div>`}
+const MSG_PIN={errado:'PIN errado. Confira e tente de novo.',bloqueado:'Muitas tentativas erradas. Espere 15 minutos e tente de novo.',sem_pin:'Crie o PIN de segurança primeiro.',nome:'O nome da arena não confere.',so_dono:'Só o dono da arena pode fazer isso.',invalido:'O PIN precisa ter 6 números.'};
+const errPin=e=>{const m=String(e&&e.message||'');return /BLOQUEADO/.test(m)?'bloqueado':/ERRADO|PIN_ERR/.test(m)?(/NOME/.test(m)?'nome':'errado'):/NAO_CRIADO/.test(m)?'sem_pin':/SO_DONO/.test(m)?'so_dono':/INVALIDO/.test(m)?'invalido':/NOME/.test(m)?'nome':'falha'};
+async function hashLocal(pin){const t=(localStorage.getItem('arenatotal_pin_sal')||'')+':'+pin;
+  try{if(crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}}catch(e){}
+  let h=2166136261;for(const ch of t){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return 'f'+h.toString(16)}
+async function pinTem(){if(MODO==='local'){try{return !!localStorage.getItem('arenatotal_pin')}catch(e){return false}}
+  const {data,error}=await SB.rpc('at_tem_pin',{a:ARENA.id});return !error&&!!data}
+async function definirPin(novo,atual){if(!/^\d{6}$/.test(novo))return 'invalido';
+  if(MODO==='local'){const h=localStorage.getItem('arenatotal_pin');if(h&&h!==await hashLocal(atual||''))return 'errado';if(!h)localStorage.setItem('arenatotal_pin_sal',uid()+uid());localStorage.setItem('arenatotal_pin',await hashLocal(novo));return 'ok'}
+  const {data,error}=await SB.rpc('at_definir_pin2',{a:ARENA.id,novo,atual:atual||null});if(error)return errPin(error);return data===true||data==='ok'?'ok':String(data)}
+async function resetarServidor(nome,pin){
+  if(MODO==='local'){if(nome.trim().toLowerCase()!==String(S.arena).trim().toLowerCase())return 'nome';if(localStorage.getItem('arenatotal_pin')!==await hashLocal(pin))return 'errado';return 'ok'}
+  const {data,error}=await SB.rpc('at_resetar2',{a:ARENA.id,nome,pin});if(error)return errPin(error);return typeof data==='number'||/^ok/.test(String(data))?'ok':String(data)}
+function baixarArquivo(nome,txt){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=nome;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},800)}
+const slug=s=>String(s||'arena').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function zerado(){const b=vazio();b.cardapio=[];b.arena=S.arena;b.codigo=S.codigo;b.equipe=S.equipe||[];b.imp=S.imp;b.cx={aberto:false};b.ex='apagado';return b}
 
 V.bar=()=>{
   S.comandas=S.comandas||[];S.pedidos=S.pedidos||[];S.cardapio=S.cardapio||CARD;
@@ -680,7 +708,7 @@ V.torneios=()=>{
   ${S.alunos.length?`<div class="card"><h3>Ranking da arena</h3>${rk.map((x,i)=>`<div class="row"><div class="av">${i+1}º</div><div class="grow"><div class="t">${esc(x.a.nome)}</div><div class="s">${esc(plano(x.a.plano).nome)}</div></div><b class="n" style="color:var(--c)">${x.p} pts</b></div>`).join('')}</div>`:''}
   <button class="btn main full" data-a="novoTorneio">${svg('plus')} Novo torneio ou day use</button>`};
 
-function vazioBox(t,s,a,b){return `<div class="card empty"><div class="n" style="font-size:18px;color:var(--ink)">${t}</div><div>${s}</div><div class="btns" style="justify-content:center"><button class="btn main" data-a="${a}">${svg('plus')} ${b}</button>${MODO==='local'?'<button class="btn ghost" data-ex>Ver exemplo</button>':''}</div></div>`}
+function vazioBox(t,s,a,b){return `<div class="card empty"><div class="n" style="font-size:18px;color:var(--ink)">${t}</div><div>${s}</div><div class="btns" style="justify-content:center"><button class="btn main" data-a="${a}">${svg('plus')} ${b}</button></div></div>`}
 
 function sheet(h,keep){if(!keep)$('pn').onclick=null;$('pn').innerHTML=h;$('sheet').classList.add('on');const f=$('pn').querySelector('input,select');f&&f.focus()}
 const fecha=()=>$('sheet').classList.remove('on');
@@ -790,6 +818,46 @@ despesa(){sheet(`<form id="f"><h3>Sangria ou despesa</h3><label for="fd">Descri�
  $('f').onsubmit=e=>{e.preventDefault();S.caixa.push({id:uid(),dia:HOJE,tipo:'Saída',desc:$('fd').value.trim(),valor:+$('fv').value||0,sai:true,forma:$('ff').value});save();fecha();render();toast('Saída lançada')}},
 cam(){return abrirCamera();sheet(`<h3>Ler com a câmera</h3><p>No app instalado, a câmera do celular lê o código de barras do produto e ele entra direto na venda. No computador, um leitor USB funciona como teclado: é só bipar.</p><p class="s" style="color:var(--mut)">Nesta prévia a câmera fica bloqueada. Para testar, digite um código, como 104, e aperte Enter.</p><button class="btn main full" data-x>Entendi</button>`)},
 limparTk(){tk=[];render()},
+excluirEx(){if(!confirm('Excluir todos os dados de exemplo? O que você cadastrou continua no app.'))return;
+ const real=c=>(S[c]||[]).filter(x=>!x.ex);
+ const keep={quadras:q=>real('reservas').some(r=>r.quadra===q.n)||real('aulas').some(a=>a.quadra===q.n),planos:p=>real('alunos').some(a=>a.plano===p.id),profs:p=>real('aulas').some(a=>a.prof===p.id),
+  cardapio:p=>real('pedidos').some(pd=>pd.itens.some(([i])=>i===p.id)),pontos:p=>real('cardapio').some(x=>x.ponto===p.id),espacos:e=>real('locacoes').some(l=>l.esp===e.id),comandas:c=>real('pedidos').some(p=>p.cmd===c.id)};
+ for(const c of COLS_ALL())S[c]=(S[c]||[]).filter(x=>{if(!x||!x.ex)return true;if(keep[c]&&keep[c](x)){delete x.ex;return true}return false});
+ if(S.cx&&S.cx.ex)S.cx={aberto:false};
+ (S.mods||[]).forEach(k=>{if(!S.quadras.some(q=>q.esp===k))S.quadras.push({id:uid(),n:{bt:'Areia',fut:'Society',volei:'Vôlei'}[k]+' 1',esp:k})});
+ if(!S.planos.length)S.planos=vazio().planos.map(p=>({...p,id:uid()}));
+ if(MODO==='local'){S.arena='Minha Arena';S.equipe=vazio().equipe}
+ S.ex='apagado';tk=[];cart={};cmd=null;pv='bar';save();fecha();render();toast('Exemplos excluídos. Agora é só cadastrar os dados da sua arena.')},
+backup(){const dados={mods:S.mods||[],cx:S.cx||null,ex:S.ex||''};COLS_ALL().forEach(c=>dados[c]=S[c]||[]);
+ baixarArquivo('arena-total-backup-'+slug(S.arena)+'-'+HOJE+'.json',JSON.stringify({app:'arenatotal',versao:1,arena:S.arena,gerado:new Date().toISOString(),registros:contaRegs(),dados}));
+ try{localStorage.setItem('arenatotal_ultbk_'+(ARENA?ARENA.id:'local'),HOJE)}catch(e){}toast('Backup baixado. Guarde o arquivo num lugar seguro.')},
+importar(){sheet(`<h3>Importar backup</h3><div class="s" style="color:var(--mut)">Escolha o arquivo de backup do Arena Total (termina em .json). Os dados de agora são trocados pelos do arquivo.</div><label for="fbk">Arquivo de backup</label><input type="file" id="fbk" accept=".json,application/json"><button class="btn ghost full" style="margin-top:14px" data-x>Cancelar</button>`);
+ $('fbk').onchange=async e=>{const f=e.target.files[0];if(!f)return;let b;try{const tx=f.text?await f.text():await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=j;fr.readAsText(f)});b=JSON.parse(tx)}catch(x){return toast('Esse arquivo não é um backup do Arena Total')}
+  if(!b||b.app!=='arenatotal'||!b.dados)return toast('Esse arquivo não é um backup do Arena Total');
+  const n=COLS_ALL().reduce((a,c)=>a+((b.dados[c]||[]).length),0);
+  if(!confirm('Importar o backup de '+(b.arena||'arena')+', feito em '+new Date(b.gerado).toLocaleString('pt-BR')+', com '+n+' registros? O que está no app agora será trocado.'))return;
+  COLS_ALL().forEach(c=>S[c]=Array.isArray(b.dados[c])?b.dados[c]:[]);S.mods=b.dados.mods||[];S.cx=b.dados.cx||{aberto:false};S.ex=b.dados.ex||'apagado';tk=[];cart={};cmd=null;pv='bar';
+  save();fecha();render();toast('Backup importado: '+n+' registros')}},
+async pin(){const tem=await pinTem();
+ sheet(`<form id="f"><h3>${tem?'Trocar o PIN de segurança':'Criar o PIN de segurança'}</h3><div class="s" style="color:var(--mut)">O PIN de 6 números protege o Resetar tudo. Só o dono da arena usa. Ele fica guardado cifrado: ninguém consegue ver, nem nós.</div>
+ ${tem?'<label for="pa">PIN atual</label><input id="pa" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required>':''}
+ <div class="two"><div><label for="pn1">Novo PIN</label><input id="pn1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></div><div><label for="pn2">Repita o PIN</label><input id="pn2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></div></div>
+ ${foot(tem?'Trocar PIN':'Criar PIN')}</form>`);
+ $('f').onsubmit=async e=>{e.preventDefault();const n1=$('pn1').value.trim();if(!/^\d{6}$/.test(n1))return toast(MSG_PIN.invalido);if(n1!==$('pn2').value.trim())return toast('Os dois PINs não são iguais');
+  const r=await definirPin(n1,tem?$('pa').value.trim():null);if(r==='ok'){fecha();toast(tem?'PIN trocado':'PIN criado')}else toast(MSG_PIN[r]||'Não consegui salvar o PIN agora')}},
+async resetar(){if(!(MODO==='local'||PAPEL==='dono'))return toast(MSG_PIN.so_dono);
+ if(!await pinTem()){toast('Crie o PIN de segurança antes de resetar');return A.pin()}
+ sheet(`<h3>Resetar tudo · 1 de 3</h3><div class="card" style="--c:#DC2626;margin-top:10px"><b>Isto apaga todos os dados da ${esc(S.arena)}</b>: ${contaRegs()} registros, entre reservas, alunos, aulas, caixa, vendas, produtos e locações. A equipe continua na arena, mas o app fica vazio para todos.</div>
+ <p>Não dá para desfazer. Baixe um backup antes: com ele você importa tudo de volta.</p>
+ <button class="btn main full" data-a="backup">Baixar backup</button>
+ <div class="btns" style="margin-top:10px"><button class="btn ghost" style="flex:1;color:var(--bad)" data-a="reset2">Continuar</button><button class="btn ghost" data-x>Cancelar</button></div>`)},
+reset2(){sheet(`<form id="f"><h3>Resetar tudo · 2 de 3</h3><div class="s" style="color:var(--mut)">Para confirmar, digite o nome da arena: <b>${esc(S.arena)}</b></div><label for="rn">Nome da arena</label><input id="rn" autocomplete="off" required>${foot('Continuar')}</form>`);
+ $('f').onsubmit=e=>{e.preventDefault();if($('rn').value.trim().toLowerCase()!==String(S.arena).trim().toLowerCase())return toast(MSG_PIN.nome);A.reset3($('rn').value.trim())}},
+reset3(nome){sheet(`<form id="f"><h3>Resetar tudo · 3 de 3</h3><div class="s" style="color:var(--mut)">Última confirmação. Digite o PIN de segurança do dono.</div><label for="rp">PIN de segurança</label><input id="rp" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required>
+ <div class="btns" style="margin-top:16px"><button class="btn main" style="flex:1;--c:#DC2626" type="submit">Apagar tudo agora</button><button class="btn ghost" type="button" data-x>Cancelar</button></div></form>`);
+ $('f').onsubmit=async e=>{e.preventDefault();const r=await resetarServidor(nome,$('rp').value.trim());if(r!=='ok')return toast(MSG_PIN[r]||'Não consegui resetar agora');
+  S=zerado();LAST={};tk=[];cart={};cmd=null;pv='bar';save();render();
+  sheet(`<h3>A arena está zerada</h3><p>Todos os dados foram apagados. Se quiser trazer de volta, importe um backup.</p><div class="btns"><button class="btn main" style="flex:1" data-a="importar">Importar backup</button><button class="btn ghost" data-x>Fechar</button></div>`)}},
 novoPonto(){A.editPonto()},
 editPonto(id){const P=id?pt(id):{nome:'',cor:PT_CORES[(S.pontos||[]).filter(p=>p.id!=='bar').length%PT_CORES.length],garcom:false};
  sheet(`<form id="f"><h3>${id?'Editar ponto de venda':'Novo ponto de venda'}</h3><div class="s" style="color:var(--mut)">Comércio da própria arena, como loja de raquetes, açaí ou roupas. Comércio de terceiros vai em Locações.</div>
@@ -892,6 +960,7 @@ modulos(){const draw=()=>{const G=gestor();sheet(`<h3>${MODO==='nuvem'?esc(S.are
  ${G?`<h3 style="margin-top:16px;font-size:16px">Esportes da arena</h3><div class="s" style="color:var(--mut)">Ative um módulo ou todos.</div>${modCards()}`:''}
  ${G?`<h3 style="margin-top:18px;font-size:16px">Quadras</h3>${QA().map(q=>`<div class="row"><span class="grow t">${esc(q.n)}</span>${mb(q.esp)}<button class="btn ghost sm" data-delq="${esc(q.n)}" aria-label="Remover ${esc(q.n)}">Remover</button></div>`).join('')||'<div class="s" style="color:var(--mut)">Ative um esporte para criar a primeira quadra.</div>'}
  ${S.mods.length?`<form id="fq2" class="two" style="margin-top:8px;align-items:end"><div><label for="qn">Nova quadra</label><input id="qn" required placeholder="Ex.: Areia 4"></div><div><label for="qe">Esporte</label><select id="qe">${espOpts()}</select></div><button class="btn area full" style="grid-column:1/-1" type="submit">${svg('plus',16)} Adicionar quadra</button></form>`:''}`:''}
+ ${G?`<h3 style="margin-top:18px;font-size:16px">Dados da arena</h3><div class="s" style="color:var(--mut)">Baixe um backup de vez em quando e guarde o arquivo.</div><div class="btns" style="margin-top:8px"><button class="btn ghost" style="flex:1" data-a="backup">Baixar backup</button>${MODO==='local'||PAPEL==='dono'?'<button class="btn ghost" style="flex:1" data-a="importar">Importar backup</button>':''}</div>${MODO==='local'||PAPEL==='dono'?'<div class="btns" style="margin-top:8px"><button class="btn ghost" style="flex:1" data-a="pin">PIN de segurança</button><button class="btn ghost" style="flex:1;color:var(--bad)" data-a="resetar">Resetar tudo</button></div>':''}`:''}
  <button class="btn ghost full" style="margin-top:14px" data-a="impressora">${svg('print',16)} Impressora térmica</button>
  ${equipeHtml()}
  <div class="btns" style="margin-top:16px">${MODO==='nuvem'?'<button class="btn ghost" data-a="trocarArena">Trocar de arena</button>':''}<button class="btn ghost" data-a="sair">${MODO==='nuvem'?'Sair da conta':'Sair do modo teste'}</button></div>
@@ -922,7 +991,7 @@ const tabsVis=()=>{const l=TABS_PAPEL[MODO==='local'?'local':PAPEL];return l?TAB
 const rolesVis=()=>ROLES_PAPEL[MODO==='local'?'local':PAPEL];
 const COLS={quadra:'quadras',plano:'planos',prof:'profs',produto:'cardapio',torneio:'torneios',reserva:'reservas',cliente:'clientes',aluno:'alunos',turma:'aulas',comanda:'comandas',pedido:'pedidos',caixa:'caixa',ponto:'pontos',espaco:'espacos',locacao:'locacoes'};
 const sj=o=>JSON.stringify(o,(k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.keys(v).sort().reduce((a,x)=>(a[x]=v[x],a),{}):v);
-function snap(){const m={};for(const[t,c] of Object.entries(COLS))(S[c]||[]).forEach(el=>{if(el&&el.id!=null)m[t+'|'+el.id]=sj(el)});m['cfg|main']=sj({mods:S.mods||[]});if(S.cx)m['cx|atual']=sj(S.cx);return m}
+function snap(){const m={};for(const[t,c] of Object.entries(COLS))(S[c]||[]).forEach(el=>{if(el&&el.id!=null)m[t+'|'+el.id]=sj(el)});m['cfg|main']=sj({mods:S.mods||[],ex:S.ex||''});if(S.cx)m['cx|atual']=sj(S.cx);return m}
 function cacheKey(){return MODO==='nuvem'&&ARENA?'arenatotal_'+ARENA.id:KEY}
 function salvarLocal(){try{localStorage.setItem(cacheKey(),JSON.stringify(S))}catch(e){}}
 let pushT=null;
@@ -939,7 +1008,7 @@ function marcaSync(){const el=$('syncDot');if(el){el.style.background=MODO!=='nu
 function aplicaRow(r,ao_vivo){const k=r.tipo+'|'+r.id;
   if(r.apagado){if(!(k in LAST)&&!ao_vivo)return false;delete LAST[k];const c=COLS[r.tipo];if(c&&S[c])S[c]=S[c].filter(x=>String(x.id)!==String(r.id));return true}
   const v=sj(r.dados);if(LAST[k]===v)return false;LAST[k]=v;
-  if(r.tipo==='cfg'){S.mods=r.dados.mods||[];return true}
+  if(r.tipo==='cfg'){S.mods=r.dados.mods||[];S.ex=r.dados.ex||'';return true}
   if(r.tipo==='cx'){S.cx=r.dados;return true}
   const c=COLS[r.tipo];if(!c)return false;S[c]=S[c]||[];const i=S[c].findIndex(x=>String(x.id)===String(r.id));
   if(ao_vivo&&r.tipo==='pedido')avisaPedido(i<0?null:S[c][i],r.dados);
@@ -954,7 +1023,7 @@ async function carregarArena(a){GATE='carregando';render();ARENA=a;PAPEL=a.papel
   const base=vazio();base.equipe=[];S=Object.assign(base,{cx:S.cx});S.quadras=[];S.planos=[];S.cardapio=[];S.cx={aberto:false};LAST={};
   rows.forEach(r=>aplicaRow(r,false));
   if(!rows.some(r=>r.tipo==='plano')&&gestor()){S.planos=vazio().planos}
-  if(!rows.some(r=>r.tipo==='produto')&&gestor()){S.cardapio=CARD.map(c=>Object.assign({},c))}
+  if(!rows.some(r=>r.tipo==='produto')&&gestor()&&S.ex!=='apagado'){S.cardapio=CARD.map(c=>Object.assign({},c))}
   S.arena=a.nome;S.codigo=a.codigo;try{S.imp=JSON.parse(localStorage.getItem('arenatotal_imp'))||S.imp}catch(e){}
   await carregarEquipe();assinar();salvarLocal();agendarPush();
   try{localStorage.setItem('arenatotal_ultima',a.id)}catch(e){}
@@ -982,7 +1051,7 @@ async function posLogin(){MODO='nuvem';GATE='carregando';render();await listarAr
   let ult=null;try{ult=localStorage.getItem('arenatotal_ultima')}catch(e){}
   const ok=MINHAS.filter(a=>a.papel!=='pendente');const a=ok.find(x=>x.id===ult)||(ok.length===1?ok[0]:null);
   if(a)return carregarArena(a);GATE=MINHAS.length&&!ok.length?'pendente':'arenas';render()}
-function entrarLocal(){MODO='local';PAPEL='dono';try{localStorage.setItem('arenatotal_modo','local')}catch(e){}try{S=Object.assign(vazio(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=vazio()}try{S.imp=JSON.parse(localStorage.getItem('arenatotal_imp'))||S.imp}catch(e){}GATE='';render()}
+function entrarLocal(){MODO='local';PAPEL='dono';try{localStorage.setItem('arenatotal_modo','local')}catch(e){}try{S=Object.assign(vazio(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=vazio()}try{S.imp=JSON.parse(localStorage.getItem('arenatotal_imp'))||S.imp}catch(e){}GATE='';if(!S.ex&&!(S.reservas||[]).length&&!(S.alunos||[]).length){carregaExemplos();return}render()}
 async function sair(){try{localStorage.removeItem('arenatotal_modo');localStorage.removeItem('arenatotal_ultima')}catch(e){}if(CANAL&&SB)SB.removeChannel(CANAL);CANAL=null;ARENA=null;PAPEL=null;fecha();if(USER&&SB){await SB.auth.signOut()}USER=null;MODO=null;GATE='login';render()}
 function logoBig(){return `<div class="logo" style="width:88px;height:88px;border-radius:24px;margin:0 auto"><img src="icon-192.png" alt="" width="88" height="88"></div>`}
 function telaGate(){
@@ -997,12 +1066,12 @@ function telaGate(){
   if(GATE==='pendente'){const p=MINHAS.find(a=>a.papel==='pendente');return `<div class="gate"><div class="gbox">${logoBig()}<h2 style="margin:14px 0 6px">Pedido enviado</h2><p style="color:var(--mut)">Você pediu para entrar em <b>${esc(p?p.nome:'uma arena')}</b>. Assim que o dono escolher o seu papel, toque em Atualizar.</p><button class="btn main full" data-a="atualizarGate">Atualizar</button><button class="btn ghost full" style="margin-top:10px" data-a="arenasGate">Criar ou entrar em outra arena</button><button class="btn ghost full" style="margin-top:10px" data-a="sair">Sair</button></div></div>`}
   return `<div class="gate"><div class="gbox" style="text-align:left">${logoBig()}<h2 style="margin:14px 0 4px;text-align:center">Suas arenas</h2><p class="s" style="color:var(--mut);text-align:center;margin:0 0 12px">${esc(USER&&USER.email||'')}</p>
    ${MINHAS.map(a=>`<button class="mod" style="--m:#EA580C" data-arena="${a.id}"><span class="mi">${svg('inicio',20)}</span><span style="flex:1"><b style="display:block">${esc(a.nome)}</b><span class="s" style="color:var(--mut)">${PAPEIS[a.papel]}</span></span></button>`).join('')}
-   <form id="fnova" style="margin-top:14px"><label for="nn">Criar minha arena</label><div style="display:flex;gap:8px"><input id="nn" required placeholder="Nome da arena"><button class="btn main" type="submit" style="--c:#EA580C">Criar</button></div></form>
+   <form id="fnova" style="margin-top:14px"><label for="nn">Criar minha arena</label><input id="nn" required placeholder="Nome da arena"><div class="two"><div><label for="np1">PIN de segurança</label><input id="np1" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required placeholder="6 números"></div><div><label for="np2">Repita o PIN</label><input id="np2" type="password" inputmode="numeric" maxlength="6" autocomplete="new-password" required></div></div><div class="s" style="color:var(--mut);margin-top:6px">O PIN protege o Resetar tudo. Só você, dono, usa.</div><button class="btn main full" type="submit" style="--c:#EA580C;margin-top:10px">Criar arena</button></form>
    <form id="fcod" style="margin-top:6px"><label for="cc">Entrar numa arena com o código</label><div style="display:flex;gap:8px"><input id="cc" required placeholder="Ex.: 4F7K2A" style="text-transform:uppercase"><button class="btn ghost" type="submit">Entrar</button></div></form>
    <button class="btn ghost full" style="margin-top:14px" data-a="sair">Sair</button></div></div>`}
-function ligaGate(){const fn=$('fnova');if(fn)fn.onsubmit=async e=>{e.preventDefault();const nome=$('nn').value.trim();const id=crypto.randomUUID();
+function ligaGate(){const fn=$('fnova');if(fn)fn.onsubmit=async e=>{e.preventDefault();const nome=$('nn').value.trim(),p1=$('np1').value.trim();if(!/^\d{6}$/.test(p1))return toast(MSG_PIN.invalido);if(p1!==$('np2').value.trim())return toast('Os dois PINs não são iguais');const id=crypto.randomUUID();
    const {error}=await SB.from('at_arenas').insert({id,nome,dono:USER.id});if(error)return toast('Não consegui criar: '+error.message);
-   const {data}=await SB.from('at_arenas').select('id,nome,codigo,dono').eq('id',id).single();toast('Arena criada');carregarArena(Object.assign({papel:'dono'},data))};
+   const {data}=await SB.from('at_arenas').select('id,nome,codigo,dono').eq('id',id).single();ARENA=Object.assign({papel:'dono'},data);PAPEL='dono';const rp=await definirPin(p1,null);if(rp!=='ok')toast('Arena criada, mas o PIN não foi salvo. Crie o PIN nas configurações.');else toast('Arena criada');await carregarArena(Object.assign({papel:'dono'},data));carregaExemplos()};
   const fc=$('fcod');if(fc)fc.onsubmit=async e=>{e.preventDefault();const {data,error}=await SB.rpc('at_entrar_codigo',{cod:$('cc').value});if(error)return toast('Erro: '+error.message);if(!data)return toast('Código não encontrado');await listarArenas();const a=MINHAS.find(x=>x.id===data);if(a&&a.papel!=='pendente')return carregarArena(a);GATE='pendente';render()}}
 async function entrarGoogle(){if(!SB)return toast('Sem conexão com o servidor de login');const {error}=await SB.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)toast('Erro no login: '+error.message)}
 /* som */
@@ -1068,16 +1137,16 @@ function render(){
   $('arenaNome').textContent=S.arena;
   $('hoje').textContent=(MODO==='local'?'Modo teste · ':PAPEL&&PAPEL!=='dono'?PAPEIS[PAPEL]+' · ':'')+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   $('aIc').innerHTML=svg(T.id,20);$('aTt').textContent=T.nome;$('aSub').textContent=T.sub;
-  $('main').innerHTML=V[tab]();
+  $('main').innerHTML=bannerEx()+V[tab]();
   $('nav').style.gridTemplateColumns='repeat('+TV.length+',minmax(0,1fr))';$('nav').innerHTML=TV.map(t=>`<button class="${t.id===tab?'on':''}" style="--tc:${t.cor}" data-tab="${t.id}" aria-label="${t.nome}">${svg(t.id,22)}<span>${t.nome}</span></button>`).join('');
-  $('exBtn').textContent=S.reservas.length?'Limpar':'Exemplo';$('exBtn').style.display=MODO==='local'?'':'none';marcaSync();
+  $('exBtn').style.display='none';marcaSync();
   $('app').classList.toggle('wide',(tab==='bar'&&role!=='garcom')||tab==='caixa'||tab==='locacoes');
 }
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.id==='exBtn'){if(S.reservas.length){S=vazio();save();render();toast('Dados apagados')}else exemplo();return}
-  if(b.dataset.ex!==undefined){if(MODO==='local')exemplo();return}
+  if(b.id==='exBtn'){A.excluirEx();return}
+  if(b.dataset.ex!==undefined)return;
   if(b.id==='inst'){instalar();return}
   if(b.dataset.arena){const a=MINHAS.find(x=>x.id===b.dataset.arena);if(a){if(a.papel==='pendente'){GATE='pendente';render()}else carregarArena(a)}return}
   if(b.dataset.x!==undefined){fecha();return}
