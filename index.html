@@ -155,6 +155,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style id="arena-premium">
+.guia{text-align:left}.guia .gi{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:12px;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--g) 75%,white),var(--g));box-shadow:0 10px 22px color-mix(in srgb,var(--g) 35%,transparent)}.guia .gi svg{stroke:#fff}.gdots{display:flex;gap:6px;margin-top:16px}.gdots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .2s}.gdots i.on{width:22px;background:var(--g)}#ajudaBtn svg{stroke:currentColor;fill:none;stroke-width:2}
 .exb{display:flex;align-items:center;gap:12px;border:1.5px dashed color-mix(in srgb,#B45309 55%,var(--line));background:color-mix(in srgb,#F59E0B 12%,var(--card))!important}.exb .exi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:#B45309;color:#fff}.exb .s{color:var(--mut);font-size:12.5px;margin-top:2px}@media(max-width:560px){.exb{flex-wrap:wrap}.exb .btn{width:100%}}
 .logo{overflow:hidden;padding:0}.logo img{width:100%;height:100%;display:block;object-fit:cover}
 /* Arena Total Premium — "Noite de jogo na arena"
@@ -338,6 +339,7 @@ header .chip{min-width:36px;min-height:36px;padding:7px 10px}
     <div class="logo" aria-hidden="true"><img src="logo-96.png" alt="" width="44" height="44"></div>
     <div class="ttl"><h1><span id="arenaNome">Arena Total</span><span id="syncDot"></span></h1><small id="hoje"></small></div>
     <button class="chip" id="inst" type="button">Instalar</button>
+    <button class="chip" id="ajudaBtn" type="button" aria-label="Guia rápido" title="Guia rápido"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg></button>
     <button class="chip" id="temaBtn" type="button" aria-label="Alternar tema claro e escuro"></button>
     <button class="chip" id="modBtn" type="button" aria-label="Módulos e quadras"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button>
     <button class="chip" id="exBtn" type="button">Exemplo</button>
@@ -670,6 +672,49 @@ function baixarArquivo(nome,txt){const a=document.createElement('a');a.href=URL.
 const slug=s=>String(s||'arena').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function zerado(){const b=vazio();b.cardapio=[];b.arena=S.arena;b.codigo=S.codigo;b.equipe=S.equipe||[];b.imp=S.imp;b.cx={aberto:false};b.ex='apagado';return b}
 
+// ---------- Guia rápido por perfil ----------
+const GUIA={
+ dono:[
+  {tab:'inicio',t:'Bem-vindo ao Arena Total',d:'Aqui você cuida da arena inteira: reservas, aulas, caixa, vendas e aluguel de espaços. O guia leva um minuto e dá para pular.'},
+  {tab:'agenda',t:'Agenda',d:'Reservas por quadra e horário. Toque num horário livre para reservar e marque se já foi pago.'},
+  {tab:'alunos',t:'Aulas e alunos',d:'Em Aulas ficam as turmas e a chamada. Em Alunos, as mensalidades: quem está atrasado aparece primeiro, com a cobrança pronta no WhatsApp.'},
+  {tab:'caixa',t:'Caixa',d:'Abra o caixa com o troco do dia. Venda tocando nos botões ou passando o código do produto, receba comandas e reservas, e feche no fim do dia conferindo a gaveta.'},
+  {tab:'bar',t:'Vendas e garçom',d:'O garçom abre a comanda por mesa ou pelo nome do cliente. A comida vai para a cozinha, e para a impressora se tiver, e a bebida vai para o balcão. A comanda aberta é cobrada no Caixa. Lojas e açaí da própria arena viram pontos de venda aqui.'},
+  {tab:'locacoes',t:'Locações',d:'Espaços alugados a comércios de fora: contrato, cobrança de cada mês, multa por atraso, reajuste anual e recibo. O valor recebido entra no Caixa.'},
+  {tab:'inicio',t:'Equipe e segurança',d:'Na engrenagem do topo você convida a equipe por e-mail ou código e escolhe o papel de cada um. Lá também ficam o backup, o PIN de segurança e o Resetar tudo. O botão de interrogação abre este guia de novo.'}],
+ gerente:[
+  {tab:'inicio',t:'Bem-vindo, gerente',d:'Você vê e cuida de tudo na arena, como o dono: reservas, aulas, caixa, vendas e locações.'},
+  {tab:'agenda',t:'Agenda',d:'Reservas por quadra e horário. Toque num horário livre para reservar.'},
+  {tab:'caixa',t:'Caixa',d:'Abra o caixa com o troco do dia, venda pelos botões ou pelo código do produto e feche no fim do dia conferindo a gaveta.'},
+  {tab:'bar',t:'Vendas e garçom',d:'O garçom abre a comanda por mesa ou nome. Comida vai para a cozinha, bebida para o balcão, e a comanda aberta é cobrada no Caixa.'},
+  {tab:'locacoes',t:'Locações',d:'Contratos dos comércios de fora, cobrança de cada mês, atraso e reajuste.'},
+  {tab:'inicio',t:'Equipe',d:'Na engrenagem do topo você convida a equipe e escolhe o papel de cada um, e pode baixar o backup. O botão de interrogação abre este guia de novo.'}],
+ caixa:[
+  {tab:'caixa',t:'Você está no Caixa',d:'Comece o dia abrindo o caixa com o dinheiro do troco que está na gaveta.'},
+  {tab:'caixa',t:'Como vender',d:'Toque em Produtos, Aluguel de quadra, Mensalidade e os outros botões, ou passe o leitor no código do produto. Depois escolha Pix, Cartão ou Dinheiro.'},
+  {tab:'caixa',t:'Comandas e reservas',d:'As comandas abertas pelo garçom e as reservas de hoje sem pagamento aparecem aqui. Toque em Cobrar para pôr na venda.'},
+  {tab:'locacoes',t:'Aluguel de espaços',d:'Quando um comércio de fora vier pagar o aluguel, receba aqui ou pelo botão Aluguel de espaço do Caixa.'},
+  {tab:'caixa',t:'Fechar o caixa',d:'No fim do dia, toque em Fechar caixa e conte o dinheiro da gaveta. O app mostra se sobrou ou faltou. O botão de interrogação abre este guia de novo.'}],
+ garcom:[
+  {tab:'bar',t:'Sua tela de pedidos',d:'Tudo o que você precisa fica aqui, na aba Vendas, em Garçom.'},
+  {tab:'bar',t:'Abra a comanda',d:'Toque em Nova e escolha a mesa, digite o nome do cliente ou use os dois. Depois toque na comanda para lançar os pedidos nela.'},
+  {tab:'bar',t:'Lance e envie',d:'Escolha os itens ou digite o código do produto e toque em Enviar. A comida vai para a cozinha e a bebida vai para o balcão.'},
+  {tab:'bar',t:'Pedido pronto',d:'Quando a cozinha ou o balcão terminam, você ouve um aviso e o pedido aparece como Pronto. Leve até a mesa e toque em Entreguei.'},
+  {tab:'bar',t:'Hora de pagar',d:'A comanda continua aberta até o cliente pagar no Caixa, onde ela aparece para cobrar. O botão de interrogação abre este guia de novo.'}],
+ cozinha:[
+  {tab:'bar',t:'Tela da cozinha',d:'Aqui chegam só os lanches e as porções, na ordem do pedido, com um aviso sonoro.'},
+  {tab:'bar',t:'Prepare e avise',d:'Toque em Começar a preparar e, quando terminar, em Avisar que está pronto. O garçom recebe o aviso na hora.'},
+  {tab:'bar',t:'Impressora térmica',d:'Conecte a impressora uma vez e cada pedido sai impresso sozinho. Também dá para imprimir um pedido pelo botão ao lado dele. O botão de interrogação abre este guia de novo.'}],
+ professor:[
+  {tab:'agenda',t:'Bem-vindo, professor',d:'Na Agenda você vê as quadras e os horários das aulas.'},
+  {tab:'aulas',t:'Chamada',d:'Em Aulas, toque em Chamada para marcar quem veio em cada turma.'},
+  {tab:'alunos',t:'Alunos',d:'Em Alunos ficam os planos e as mensalidades, com a cobrança pronta no WhatsApp. O botão de interrogação abre este guia de novo.'}]};
+const guiaPapel=()=>MODO==='local'?'dono':(GUIA[PAPEL]?PAPEL:null);
+const guiaVistos=()=>{try{return(localStorage.getItem('arenatotal_guia')||'').split(',')}catch(e){return['dono','gerente','caixa','garcom','cozinha','professor']}};
+const guiaVisto=()=>{const p=guiaPapel();return !p||guiaVistos().includes(p)};
+function marcaGuia(){const p=guiaPapel();if(!p)return;try{const v=guiaVistos().filter(Boolean);if(!v.includes(p))v.push(p);localStorage.setItem('arenatotal_guia',v.join(','))}catch(e){}}
+let GUIA_ON=false;
+
 V.bar=()=>{
   S.comandas=S.comandas||[];S.pedidos=S.pedidos||[];S.cardapio=S.cardapio||CARD;
   S.pontos=S.pontos||[];const PL=pontos(),veP=MODO==='local'||['dono','gerente','caixa'].includes(PAPEL);if(!veP||!PL.some(p=>p.id===pv))pv='bar';
@@ -858,6 +903,12 @@ reset3(nome){sheet(`<form id="f"><h3>Resetar tudo · 3 de 3</h3><div class="s" s
  $('f').onsubmit=async e=>{e.preventDefault();const r=await resetarServidor(nome,$('rp').value.trim());if(r!=='ok')return toast(MSG_PIN[r]||'Não consegui resetar agora');
   S=zerado();LAST={};tk=[];cart={};cmd=null;pv='bar';save();render();
   sheet(`<h3>A arena está zerada</h3><p>Todos os dados foram apagados. Se quiser trazer de volta, importe um backup.</p><div class="btns"><button class="btn main" style="flex:1" data-a="importar">Importar backup</button><button class="btn ghost" data-x>Fechar</button></div>`)}},
+guia(){const p=guiaPapel();if(!p)return;const L=GUIA[p];let i=0;GUIA_ON=true;marcaGuia();
+ const draw=()=>{const s=L[i],T=TABS.find(t=>t.id===s.tab)||TABS[0],ok=tabsVis().some(t=>t.id===s.tab);if(ok&&tab!==s.tab){tab=s.tab;render()}
+  sheet(`<div class="guia" style="--g:${T.cor}"><div class="gi">${svg(ok?T.id:'inicio',26)}</div><div class="s" style="color:var(--mut);font-weight:700">Guia rápido · ${PAPEIS[p]||'Dono'} · ${i+1} de ${L.length}</div><h3 style="margin:6px 0 8px;font-size:21px">${esc(s.t)}</h3><p style="margin:0;font-size:15px;line-height:1.5">${esc(s.d)}</p>
+  <div class="gdots">${L.map((_,k)=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>
+  <div class="btns" style="margin-top:14px">${i>0?'<button class="btn ghost" data-gv="-1">Voltar</button>':'<button class="btn ghost" data-gv="x">Pular guia</button>'}<button class="btn main" style="flex:1" data-gv="${i<L.length-1?'1':'x'}">${i<L.length-1?'Próximo':'Começar a usar'}</button></div></div>`,1)};
+ draw();$('pn').onclick=e=>{const b=e.target.closest('[data-gv]');if(!b)return;const v=b.dataset.gv;if(v==='x'){GUIA_ON=false;fecha();render();return}i=Math.max(0,Math.min(L.length-1,i+(+v)));draw()}},
 novoPonto(){A.editPonto()},
 editPonto(id){const P=id?pt(id):{nome:'',cor:PT_CORES[(S.pontos||[]).filter(p=>p.id!=='bar').length%PT_CORES.length],garcom:false};
  sheet(`<form id="f"><h3>${id?'Editar ponto de venda':'Novo ponto de venda'}</h3><div class="s" style="color:var(--mut)">Comércio da própria arena, como loja de raquetes, açaí ou roupas. Comércio de terceiros vai em Locações.</div>
@@ -961,7 +1012,8 @@ modulos(){const draw=()=>{const G=gestor();sheet(`<h3>${MODO==='nuvem'?esc(S.are
  ${G?`<h3 style="margin-top:18px;font-size:16px">Quadras</h3>${QA().map(q=>`<div class="row"><span class="grow t">${esc(q.n)}</span>${mb(q.esp)}<button class="btn ghost sm" data-delq="${esc(q.n)}" aria-label="Remover ${esc(q.n)}">Remover</button></div>`).join('')||'<div class="s" style="color:var(--mut)">Ative um esporte para criar a primeira quadra.</div>'}
  ${S.mods.length?`<form id="fq2" class="two" style="margin-top:8px;align-items:end"><div><label for="qn">Nova quadra</label><input id="qn" required placeholder="Ex.: Areia 4"></div><div><label for="qe">Esporte</label><select id="qe">${espOpts()}</select></div><button class="btn area full" style="grid-column:1/-1" type="submit">${svg('plus',16)} Adicionar quadra</button></form>`:''}`:''}
  ${G?`<h3 style="margin-top:18px;font-size:16px">Dados da arena</h3><div class="s" style="color:var(--mut)">Baixe um backup de vez em quando e guarde o arquivo.</div><div class="btns" style="margin-top:8px"><button class="btn ghost" style="flex:1" data-a="backup">Baixar backup</button>${MODO==='local'||PAPEL==='dono'?'<button class="btn ghost" style="flex:1" data-a="importar">Importar backup</button>':''}</div>${MODO==='local'||PAPEL==='dono'?'<div class="btns" style="margin-top:8px"><button class="btn ghost" style="flex:1" data-a="pin">PIN de segurança</button><button class="btn ghost" style="flex:1;color:var(--bad)" data-a="resetar">Resetar tudo</button></div>':''}`:''}
- <button class="btn ghost full" style="margin-top:14px" data-a="impressora">${svg('print',16)} Impressora térmica</button>
+ <button class="btn ghost full" style="margin-top:14px" data-a="guia">Ver o guia rápido</button>
+ <button class="btn ghost full" style="margin-top:8px" data-a="impressora">${svg('print',16)} Impressora térmica</button>
  ${equipeHtml()}
  <div class="btns" style="margin-top:16px">${MODO==='nuvem'?'<button class="btn ghost" data-a="trocarArena">Trocar de arena</button>':''}<button class="btn ghost" data-a="sair">${MODO==='nuvem'?'Sair da conta':'Sair do modo teste'}</button></div>
  ${MODO==='nuvem'?'<button class="btn ghost full" style="margin-top:10px;color:var(--bad)" data-a="excluirConta">Excluir minha conta e meus dados</button>':''}
@@ -1141,6 +1193,7 @@ function render(){
   $('nav').style.gridTemplateColumns='repeat('+TV.length+',minmax(0,1fr))';$('nav').innerHTML=TV.map(t=>`<button class="${t.id===tab?'on':''}" style="--tc:${t.cor}" data-tab="${t.id}" aria-label="${t.nome}">${svg(t.id,22)}<span>${t.nome}</span></button>`).join('');
   $('exBtn').style.display='none';marcaSync();
   $('app').classList.toggle('wide',(tab==='bar'&&role!=='garcom')||tab==='caixa'||tab==='locacoes');
+  if(!GUIA_ON&&!guiaVisto()&&!$('sheet').classList.contains('on'))setTimeout(()=>{if(!GATE&&!GUIA_ON&&!guiaVisto()&&!$('sheet').classList.contains('on'))A.guia()},600);
 }
 
 document.addEventListener('click',e=>{
@@ -1156,6 +1209,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.go){tab=b.dataset.go;render();return}
   if(b.id==='temaBtn'){tema=tema==='escuro'?'claro':'escuro';try{localStorage.setItem('arenatotal_tema',tema)}catch(e){}render();toast(tema==='escuro'?'Tema escuro ligado':'Tema claro ligado');return}
   if(b.id==='modBtn'){A.modulos();return}
+  if(b.id==='ajudaBtn'){A.guia();return}
   if(b.dataset.mod&&!$('sheet').classList.contains('on')){toggleMod(b.dataset.mod);return}
   if(b.dataset.cobrarRes){const r=S.reservas.find(x=>x.id===b.dataset.cobrarRes);if(r){tk.push({k:'res',ref:r.id,nome:r.nome+' · '+r.quadra+' '+pad(r.hora)+'h',valor:r.valor});render()}return}
   if(b.dataset.cobrarCmd){const cm=cmdOf(b.dataset.cobrarCmd),t=S.pedidos.filter(p=>p.cmd===cm.id).reduce((a,p)=>a+totP(p),0);tk.push({k:'cmd',ref:cm.id,nome:'Comanda '+cm.local,valor:t});render();return}
