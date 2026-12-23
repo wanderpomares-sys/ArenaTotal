@@ -29,7 +29,7 @@ create table public.at_convites(
 create index at_convites_email_idx on public.at_convites(email);
 create table public.at_registros(
   arena_id uuid not null references public.at_arenas(id) on delete cascade,
-  tipo text not null check (tipo in ('cfg','cx','caixa','quadra','plano','prof','produto','torneio','reserva','cliente','aluno','turma','comanda','pedido')),
+  tipo text not null check (tipo in ('cfg','cx','caixa','quadra','plano','prof','produto','torneio','reserva','cliente','aluno','turma','comanda','pedido','ponto','espaco','locacao')),
   id text not null,
   dados jsonb not null default '{}'::jsonb,
   apagado boolean not null default false,
@@ -46,7 +46,7 @@ $$;
 create function public.at_pode(a uuid, t text) returns boolean language sql stable security definer set search_path=public as $$
   select case public.at_papel(a)
     when 'dono' then true when 'gerente' then true
-    when 'caixa' then t in ('cx','caixa','produto','torneio','reserva','cliente','aluno','comanda','pedido')
+    when 'caixa' then t in ('cx','caixa','produto','torneio','reserva','cliente','aluno','comanda','pedido','locacao')
     when 'garcom' then t in ('reserva','cliente','comanda','pedido')
     when 'cozinha' then t in ('pedido')
     when 'professor' then t in ('reserva','cliente','aluno','turma')
@@ -54,7 +54,7 @@ create function public.at_pode(a uuid, t text) returns boolean language sql stab
 $$;
 create function public.at_le(a uuid, t text) returns boolean language sql stable security definer set search_path=public as $$
   select case when public.at_papel(a) is null then false
-    when t in ('caixa','cx') then public.at_papel(a) in ('dono','gerente','caixa')
+    when t in ('caixa','cx','locacao','espaco') then public.at_papel(a) in ('dono','gerente','caixa')
     else true end
 $$;
 
