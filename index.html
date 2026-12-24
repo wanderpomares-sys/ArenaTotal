@@ -1226,7 +1226,7 @@ function telaGate(){
    <button class="btn main full" style="--c:#2563EB;margin-top:8px" data-a="google"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9"/><path d="M12 12h8"/></svg> Entrar com Google</button>
    <button class="btn ghost full" style="margin-top:10px" data-a="local">Testar sem login</button>
    <p class="note">No teste, os dados ficam só neste aparelho. Com login, a equipe toda vê tudo ao vivo.</p>
-   <button class="btn ghost full" id="inst2" style="margin-top:10px;display:${mob&&!inst?'inline-flex':'none'}" data-a="instalar">Instalar o app</button>
+   <button class="btn ghost full" id="inst2" style="margin-top:10px;display:${mob&&!instalado()?'inline-flex':'none'}" data-a="instalar">Instalar o app</button>
    <p class="note" style="margin-top:14px"><a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a></p></div></div>`;
   if(GATE==='pendente'){const p=MINHAS.find(a=>a.papel==='pendente');return `<div class="gate"><div class="gbox">${logoBig()}<h2 style="margin:14px 0 6px">Pedido enviado</h2><p style="color:var(--mut)">Você pediu para entrar em <b>${esc(p?p.nome:'uma arena')}</b>. Assim que o dono escolher o seu papel, toque em Atualizar.</p><button class="btn main full" data-a="atualizarGate">Atualizar</button><button class="btn ghost full" style="margin-top:10px" data-a="arenasGate">Criar ou entrar em outra arena</button><button class="btn ghost full" style="margin-top:10px" data-a="sair">Sair</button></div></div>`}
   return `<div class="gate"><div class="gbox" style="text-align:left">${logoBig()}<h2 style="margin:14px 0 4px;text-align:center">Suas arenas</h2><p class="s" style="color:var(--mut);text-align:center;margin:0 0 12px">${esc(USER&&USER.email||'')}</p>
@@ -1275,9 +1275,12 @@ let CAM=null;async function abrirCamera(){if(!('BarcodeDetector' in window)||!na
    const loop=async()=>{if(!CAM)return;try{const r=await det.detect(v);if(r[0]){const c=r[0].rawValue;fecharCam();porCodigo(c);return}}catch(e){}requestAnimationFrame(loop)};loop()}catch(e){fecharCam();toast('Não consegui abrir a câmera')}}
 function fecharCam(){if(CAM){CAM.getTracks().forEach(t=>t.stop());CAM=null}fecha()}
 /* instalar */
-let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});addEventListener('appinstalled',()=>{DIP=null;setTimeout(()=>{if(!GATE)render()},300);const i=$('inst');if(i)i.style.display='none';const j=$('inst2');if(j)j.style.display='none'});
+let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;marcaInstalado(false)});addEventListener('appinstalled',()=>{DIP=null;marcaInstalado(true)});
 function cardInst(){if(!mob||instalado())return '';const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));return `<div class="card instc"><div class="ii"><img src="icon-192.png" alt="" width="44" height="44"></div><div class="grow"><b>Instale o Arena Total</b><div class="s">${ios?'Fica na tela de início do iPhone, como um app.':'Abre direto da tela inicial, como um app, e funciona melhor no celular.'}</div></div><button class="btn main sm" data-a="instalar">Instalar</button></div>`}
-const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const INST_K='arenatotal_instalado';
+const instalado=()=>{if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)return true;try{return localStorage.getItem(INST_K)==='1'}catch(e){return false}};
+function atualizaInst(){const show=mob&&!instalado(),i=$('inst'),j=$('inst2');if(i)i.style.display=show?'inline-flex':'none';if(j)j.style.display=show?'inline-flex':'none';if(!GATE)render()}
+function marcaInstalado(v){try{if(v)localStorage.setItem(INST_K,'1');else localStorage.removeItem(INST_K)}catch(e){}atualizaInst()}
 function instalar(){if(DIP){DIP.prompt();DIP.userChoice.finally(()=>DIP=null);return}
   sheet(/iPhone|iPad|iPod/.test(navigator.userAgent)?`<h3>Instalar no iPhone</h3><p>1. Abra no Safari e toque em Compartilhar, o quadrado com a seta.<br>2. Escolha Adicionar à Tela de Início.<br>3. Toque em Adicionar.</p><button class="btn main full" data-x>Entendi</button>`:`<h3>Instalar no Android</h3><p>No Chrome, toque nos três pontinhos do canto e escolha Instalar app ou Adicionar à tela inicial.</p><button class="btn main full" data-x>Entendi</button>`)}
 /* equipe na nuvem */
@@ -1363,9 +1366,10 @@ addEventListener('keydown',e=>{const t=e.target;
   const now=Date.now();if(now-kt>60)kb='';kt=now;
   if(/^[0-9A-Za-z]$/.test(e.key))kb+=e.key;else if(e.key==='Enter'&&kb.length>=3){porCodigo(kb);kb=''}});
 const mob=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
-const inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(mob&&!inst)$('inst').style.display='inline-flex';
-try{matchMedia('(display-mode: standalone)').addEventListener('change',e=>{if(e.matches){$('inst').style.display='none';if(!GATE)render()}})}catch(e){}
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true){try{localStorage.setItem(INST_K,'1')}catch(e){}}
+if(mob&&!instalado())$('inst').style.display='inline-flex';
+try{matchMedia('(display-mode: standalone)').addEventListener('change',e=>{if(e.matches)marcaInstalado(true)})}catch(e){}
+if(navigator.getInstalledRelatedApps)navigator.getInstalledRelatedApps().then(a=>{if(a&&a.length&&!instalado())marcaInstalado(true)}).catch(()=>{});
 addEventListener('storage',e=>{if(MODO!=='local'||e.key!==KEY)return;const old=JSON.stringify(S.pedidos||[]);try{S=JSON.parse(e.newValue)||vazio()}catch(x){return}const nw=S.pedidos||[];JSON.parse(old).forEach(o=>{const p=nw.find(x=>x.id===o.id);if(p&&p.st!==o.st&&p.st==='pronto')toast('Pedido pronto: '+cmdOf(p.cmd).local)});if(nw.length>JSON.parse(old).length)toast('Novo pedido chegou no balcão');render()});
 setInterval(()=>{if(tab==='bar'&&!GATE&&!$('sheet').classList.contains('on'))renderSuave()},30000);
 render();iniciarNuvem();reconectarImp();
