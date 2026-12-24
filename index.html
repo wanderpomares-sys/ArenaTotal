@@ -155,6 +155,7 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <style id="arena-premium">
+.instc{display:flex;align-items:center;gap:12px;border:1.5px solid color-mix(in srgb,#F97316 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#F97316 12%,var(--card)),var(--card))!important}.instc .ii{width:44px;height:44px;border-radius:12px;overflow:hidden;flex:none;box-shadow:0 6px 14px #0003}.instc .ii img{width:100%;height:100%;display:block}.instc .s{color:var(--mut);font-size:12.5px;margin-top:2px}
 .guia{text-align:left}.guia .gi{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:12px;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--g) 75%,white),var(--g));box-shadow:0 10px 22px color-mix(in srgb,var(--g) 35%,transparent)}.guia .gi svg{stroke:#fff}.gdots{display:flex;gap:6px;margin-top:16px}.gdots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .2s}.gdots i.on{width:22px;background:var(--g)}#ajudaBtn svg{stroke:currentColor;fill:none;stroke-width:2}
 .exb{display:flex;align-items:center;gap:12px;border:1.5px dashed color-mix(in srgb,#B45309 55%,var(--line));background:color-mix(in srgb,#F59E0B 12%,var(--card))!important}.exb .exi{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:#B45309;color:#fff}.exb .s{color:var(--mut);font-size:12.5px;margin-top:2px}@media(max-width:560px){.exb{flex-wrap:wrap}.exb .btn{width:100%}}
 .logo{overflow:hidden;padding:0}.logo img{width:100%;height:100%;display:block;object-fit:cover}
@@ -1162,7 +1163,9 @@ let CAM=null;async function abrirCamera(){if(!('BarcodeDetector' in window)||!na
    const loop=async()=>{if(!CAM)return;try{const r=await det.detect(v);if(r[0]){const c=r[0].rawValue;fecharCam();porCodigo(c);return}}catch(e){}requestAnimationFrame(loop)};loop()}catch(e){fecharCam();toast('Não consegui abrir a câmera')}}
 function fecharCam(){if(CAM){CAM.getTracks().forEach(t=>t.stop());CAM=null}fecha()}
 /* instalar */
-let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});addEventListener('appinstalled',()=>{DIP=null;const i=$('inst');if(i)i.style.display='none';const j=$('inst2');if(j)j.style.display='none'});
+let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e});addEventListener('appinstalled',()=>{DIP=null;setTimeout(()=>{if(!GATE)render()},300);const i=$('inst');if(i)i.style.display='none';const j=$('inst2');if(j)j.style.display='none'});
+function cardInst(){if(!mob||instalado())return '';const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));return `<div class="card instc"><div class="ii"><img src="icon-192.png" alt="" width="44" height="44"></div><div class="grow"><b>Instale o Arena Total</b><div class="s">${ios?'Fica na tela de início do iPhone, como um app.':'Abre direto da tela inicial, como um app, e funciona melhor no celular.'}</div></div><button class="btn main sm" data-a="instalar">Instalar</button></div>`}
+const instalado=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function instalar(){if(DIP){DIP.prompt();DIP.userChoice.finally(()=>DIP=null);return}
   sheet(/iPhone|iPad|iPod/.test(navigator.userAgent)?`<h3>Instalar no iPhone</h3><p>1. Abra no Safari e toque em Compartilhar, o quadrado com a seta.<br>2. Escolha Adicionar à Tela de Início.<br>3. Toque em Adicionar.</p><button class="btn main full" data-x>Entendi</button>`:`<h3>Instalar no Android</h3><p>No Chrome, toque nos três pontinhos do canto e escolha Instalar app ou Adicionar à tela inicial.</p><button class="btn main full" data-x>Entendi</button>`)}
 /* equipe na nuvem */
@@ -1189,7 +1192,7 @@ function render(){
   $('arenaNome').textContent=S.arena;
   $('hoje').textContent=(MODO==='local'?'Modo teste · ':PAPEL&&PAPEL!=='dono'?PAPEIS[PAPEL]+' · ':'')+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   $('aIc').innerHTML=svg(T.id,20);$('aTt').textContent=T.nome;$('aSub').textContent=T.sub;
-  $('main').innerHTML=bannerEx()+V[tab]();
+  $('main').innerHTML=(tab==='inicio'?cardInst():'')+bannerEx()+V[tab]();
   $('nav').style.gridTemplateColumns='repeat('+TV.length+',minmax(0,1fr))';$('nav').innerHTML=TV.map(t=>`<button class="${t.id===tab?'on':''}" style="--tc:${t.cor}" data-tab="${t.id}" aria-label="${t.nome}">${svg(t.id,22)}<span>${t.nome}</span></button>`).join('');
   $('exBtn').style.display='none';marcaSync();
   $('app').classList.toggle('wide',(tab==='bar'&&role!=='garcom')||tab==='caixa'||tab==='locacoes');
@@ -1250,6 +1253,7 @@ addEventListener('keydown',e=>{const t=e.target;
 const mob=/Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
 const inst=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 if(mob&&!inst)$('inst').style.display='inline-flex';
+try{matchMedia('(display-mode: standalone)').addEventListener('change',e=>{if(e.matches){$('inst').style.display='none';if(!GATE)render()}})}catch(e){}
 addEventListener('storage',e=>{if(MODO!=='local'||e.key!==KEY)return;const old=JSON.stringify(S.pedidos||[]);try{S=JSON.parse(e.newValue)||vazio()}catch(x){return}const nw=S.pedidos||[];JSON.parse(old).forEach(o=>{const p=nw.find(x=>x.id===o.id);if(p&&p.st!==o.st&&p.st==='pronto')toast('Pedido pronto: '+cmdOf(p.cmd).local)});if(nw.length>JSON.parse(old).length)toast('Novo pedido chegou no balcão');render()});
 setInterval(()=>{if(tab==='bar'&&!GATE&&!$('sheet').classList.contains('on'))renderSuave()},30000);
 render();iniciarNuvem();reconectarImp();
