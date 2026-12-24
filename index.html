@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1B2432">
+<meta name="theme-color" content="#0A1B3D">
 <meta name="description" content="Arena Total: gestão de arena de beach tennis, futebol society e vôlei de areia. Reservas de quadra, aulas, mensalidades, caixa, bar com comanda, cozinha, pontos de venda, locação de espaços e código de barras.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="Arena Total · Gestão de arena esportiva">
 <meta property="og:description" content="Reservas, aulas, mensalidades, caixa, bar, lojas e aluguel de espaços da sua arena, no celular e no computador.">
-<meta property="og:image" content="https://wanderpomares-sys.github.io/ArenaTotal/og.jpg">
+<meta property="og:image" content="https://wanderpomares-sys.github.io/ArenaTotal/og.jpg?v=2">
 <meta property="og:type" content="website">
 <title>Arena Total · Gestão de arena esportiva</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -332,6 +332,118 @@ header .logo{width:40px;height:40px}
 header .chip{min-width:36px;min-height:36px;padding:7px 10px}
 .ttl h1{font-size:17.5px}
 
+</style>
+
+<style id="arena-revisao-23-12">
+/* Revisao visual 23/12 (local, nao publicado): logo novo aprovado +
+   auditoria tela a tela no padrao Premium/mini ERP. So visual + 2 textos. */
+:root{--marinho:#0A1B3D;--dourado:#D9A441;--dourado2:#F2C66D}
+/* Logo novo */
+header .logo{width:44px;height:44px;border-radius:13px;overflow:hidden;background:var(--marinho);
+  box-shadow:0 8px 20px #0a1b3d55,inset 0 0 0 1px #f2c66d66}
+header .logo img{width:100%;height:100%;object-fit:cover;display:block}
+.logoBig{display:block;margin:0 auto;border-radius:28px;object-fit:cover;background:var(--marinho);
+  box-shadow:0 22px 48px #0a1b3d55,0 0 0 1px #f2c66d88,inset 0 1px 0 #ffffff55}
+.gate{padding-top:18px}
+.gbox h1{letter-spacing:-.02em}
+/* Topo compacto, nome inteiro ate em 360 */
+header{padding:12px 14px 6px;gap:6px}
+.ttl h1{font-size:17px}
+.ttl small{font-size:11.5px}
+header .chip{min-height:38px;padding:7px 10px}
+#modBtn svg{stroke:currentColor;fill:none;stroke-width:2}
+/* Cabecalho da aba mais compacto (inicio cabendo numa tela) */
+.areahd{margin:2px 14px 10px;padding:13px 15px;border-radius:20px}
+.areahd .ic{width:42px;height:42px;border-radius:14px}
+.areahd h2{font-size:23px}
+.areahd p{font-size:13.5px}
+main{padding:0 14px 104px}
+/* Filtros/esportes numa linha so, rolando de lado (sem quebrar em 2 linhas) */
+.fil{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;margin-bottom:10px}
+.fil::-webkit-scrollbar{display:none}
+.fil button,.fil .mb{flex:none}
+.fil .mb{min-height:38px;padding:6px 13px;font-size:13px}
+/* KPIs e listas mais densos p/ gestao (escaneavel, sem perder leitura) */
+.kpis{gap:9px;margin-bottom:11px}
+.kpi{padding:11px 13px 9px}
+.kpi b{font-size:24px}
+.kpi span{font-size:12.5px}
+.card{padding:14px;margin-bottom:11px}
+.row{padding:9px 0;gap:9px}
+.av{width:36px;height:36px}
+/* Agenda: nome da reserva em ate 2 linhas em vez de cortar; livre discreto */
+.slot{min-height:48px;padding:5px 6px}
+.slot b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+  overflow:hidden;font-size:11.5px;line-height:1.15}
+.slot:not(.b){color:color-mix(in srgb,var(--dim) 78%,transparent);font-size:10.5px}
+.grid .h .mb{font-size:10.5px;padding:3px 7px}
+.days{scrollbar-width:none}
+.day{flex:none}
+/* Botoes de acao com presenca; ghost legivel */
+.btn.ghost{color:color-mix(in srgb,var(--c) 72%,var(--ink));font-weight:800}
+.btnVazio{background:linear-gradient(140deg,#E9DCC3,#DCC9A3)!important;color:#6B5320!important;
+  box-shadow:none!important;border:1.5px dashed #C9A95C}
+:root[data-tema=escuro] .btnVazio{background:linear-gradient(140deg,#3A2F1B,#2E2515)!important;
+  color:#F2C66D!important;border-color:#8A6D2F}
+/* Caixa: tiles de lancamento mais baixos, pagamento/fechar com contraste */
+.tile{min-height:80px;padding:11px}
+.pay .btn.ghost{border-width:2px}
+button[data-a="fecharCx"]{border:2px solid #B45309;color:#92400E;
+  background:linear-gradient(160deg,#FEF3C7,#FFF7E0);font-weight:800}
+:root[data-tema=escuro] button[data-a="fecharCx"]{color:#FCD34D;border-color:#D97706;
+  background:linear-gradient(160deg,#3A2A10,#241A08)}
+/* Barra inferior: solida/flush (mantida), rotulo inativo legivel, Inicio dourado */
+nav{padding:6px 4px calc(8px + env(safe-area-inset-bottom))}
+nav button{color:#C3CEDD;font-size:10.5px;min-height:50px}
+nav button.on{color:#fff}
+nav button:first-child.on{color:#231703;
+  background:linear-gradient(150deg,var(--dourado2),var(--dourado));
+  box-shadow:0 8px 18px #d9a44166,inset 0 1px 0 #ffffffaa}
+/* Folha (sheet): titulo com respiro, rolagem clara */
+.sheet .pn{padding-top:16px;overscroll-behavior:contain}
+/* Tema escuro: contraste painel a painel (tags, filtros, chips, ghost) */
+:root[data-tema=escuro] .mb{color:color-mix(in srgb,var(--m) 42%,white);
+  background:color-mix(in srgb,var(--m) 26%,transparent)}
+:root[data-tema=escuro] .fil button{color:#D7DEEA;background:#232E44;border-color:#3A4A68}
+:root[data-tema=escuro] .fil button.on{color:#fff}
+:root[data-tema=escuro] .chip{color:#E6ECF7;background:#232E44;border-color:#3A4A68}
+:root[data-tema=escuro] #exBtn{color:#F2C66D;border-color:#8A6D2F}
+:root[data-tema=escuro] .btn.ghost{color:#EAF0FA;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 34%,#1E2738),#1E2738);
+  border-color:color-mix(in srgb,var(--c) 65%,white)}
+:root[data-tema=escuro] .tag.ok{color:#6EE7A8;background:#14532D66}
+:root[data-tema=escuro] .tag.warn{color:#FCD34D;background:#713F1266}
+:root[data-tema=escuro] .tag.bad{color:#FCA5A5;background:#7F1D1D66}
+:root[data-tema=escuro] input::placeholder{color:#93A3BC}
+:root[data-tema=escuro] .slot:not(.b){color:#7E8DA6}
+/* 360: topo e KPIs sem cortar */
+@media(max-width:380px){
+  header{padding:10px 10px 6px;gap:5px}
+  header .logo{width:40px;height:40px}
+  .ttl h1{font-size:15.5px}
+  header .chip{padding:6px 8px;font-size:12px}
+  .areahd{margin:2px 10px 9px;padding:12px 13px}
+  main{padding:0 10px 100px}
+  .kpi b{font-size:21px}
+  nav button{font-size:10px}
+}
+/* Desktop: conteudo contido e escaneavel, nao esticado de ponta a ponta */
+@media(min-width:1024px){
+  header,.areahd,main{max-width:1180px}
+  .areahd{padding:16px 20px}
+  nav::before{color:var(--dourado2)}
+  .row .t{font-size:15px}
+}
+
+/* Ajuste prova: rotulos de esporte do Inicio cabem inteiros; gate centraliza;
+   papeis do Bar visiveis sem rolar de lado */
+main>.fil:first-child{gap:4px}
+main>.fil:first-child .mb{font-size:10.5px;padding:5px 8px;min-height:34px}
+main>.fil:first-child span.mb svg{display:none}
+main>.fil:first-child button.mb{margin-left:auto;font-weight:800}
+.gate .fil{flex-wrap:wrap;justify-content:center;overflow:visible}
+.fil:has(button[data-role]){flex-wrap:wrap;overflow:visible}
+.fil button{padding:6px 12px}
 </style>
 </head>
 <body>
@@ -732,7 +844,7 @@ V.bar=()=>{
      <div class="fil" style="margin:0">${ab.map(c=>`<button class="${cmd===c.id?'on':''}" data-cmd="${c.id}">${esc(c.local)}</button>`).join('')||'<span class="s" style="color:var(--mut)">Abra uma comanda para a mesa, a quadra ou o cliente.</span>'}</div></div>
     <div class="card"><div style="display:flex;gap:8px;margin-bottom:10px"><input id="scanG" inputmode="numeric" autocomplete="off" placeholder="Código do produto e Enter" aria-label="Código do produto"><button class="btn area" data-a="cam" aria-label="Ler com a câmera">${svg('cam',20)}</button></div><div class="fil">${cats.map(c=>`<button class="${cat===c?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}</div>
      ${CG.filter(c=>c.cat===cat).map(c=>`<div class="row"><div class="grow"><div class="t">${esc(c.nome)}</div><div class="s">${c.cod} · ${brl(c.preco)}${c.ponto&&c.ponto!=='bar'?' · '+esc(pt(c.ponto).nome):''}</div></div>${cart[c.id]?`<button class="btn ghost sm" data-menos="${c.id}" aria-label="Tirar um">−</button><b class="n" style="width:22px;text-align:center">${cart[c.id]}</b>`:''}<button class="btn area sm" data-mais="${c.id}" aria-label="Adicionar ${esc(c.nome)}">${svg('plus',16)}</button></div>`).join('')}</div>
-    <button class="btn main full" data-a="enviar" ${n?'':'style="opacity:.55"'}>${n?`Enviar ao balcão · ${n} ${n>1?'itens':'item'} · ${brl(tv)}`:'Escolha os itens do pedido'}</button>
+    <button class="btn main full ${n?'':'btnVazio'}" data-a="enviar">${n?`Enviar ao balcão · ${n} ${n>1?'itens':'item'} · ${brl(tv)}`:'Escolha os itens do pedido'}</button>
     <div class="card" style="margin-top:12px"><h3>Pedidos em andamento</h3>${meus.length?meus.map(p=>`<div class="row"><div class="grow"><div class="t">${esc(cmdOf(p.cmd).local)}</div><div class="s">${p.itens.map(([i,q])=>q+'× '+esc(item(i).nome)).join(', ')} · ${mins(p.t)}</div></div>${p.st==='pronto'?`<button class="btn area sm" data-st="${p.id}|entregue">Entreguei</button>`:''}<span class="tag ${STP[p.st][1]}">${STP[p.st][0]}</span></div>`).join(''):'<div class="s" style="color:var(--mut)">Nenhum pedido aberto.</div>'}</div>`}
   if(role==='prod')return top+prodLista('bar');
   if(role==='rel')return top+relPonto('bar');
@@ -745,7 +857,7 @@ V.bar=()=>{
 
 V.torneios=()=>{
   const rk=S.alunos.slice(0,5).map((a,i)=>({a,p:[1480,1320,1210,1150,990][i]}));
-  return `${S.mods.length?`<div class="card" style="--c:#475569"><h3>${svg('torneios',18)} Placar e scout ao vivo</h3><p style="margin:0 0 10px;font-size:13.5px;color:var(--mut)">Cada esporte abre no app dele, com placar ao vivo e números de cada jogador, e o ranking da arena se atualiza sozinho.</p><div class="btns">${S.mods.map(m=>`<button class="btn sm" style="background:${MODS[m].cor};color:#fff" data-a="scoutAula" data-id="${m}">${svg(m,16)} ${MODS[m].app}</button>`).join('')}</div></div>`:''}
+  return `${S.mods.length?`<div class="card" style="--c:#475569"><h3>${svg('torneios',18)} Placar e scout ao vivo</h3><p style="margin:0 0 10px;font-size:13.5px;color:var(--mut)">Abre o app de scout de cada esporte (BT Scout, QuadraFC e Areia Scout) para placar e números da partida.</p><div class="btns">${S.mods.map(m=>`<button class="btn sm" style="background:${MODS[m].cor};color:#fff" data-a="scoutAula" data-id="${m}">${svg(m,16)} ${MODS[m].app}</button>`).join('')}</div></div>`:''}
   ${S.torneios.length?S.torneios.filter(t=>S.mods.includes(t.esp)).map(t=>`<div class="card"><h3>${esc(t.nome)}<span class="sp"></span><span class="tag c">${esc(t.tipo)}</span></h3>${mb(t.esp)}
    <div class="s" style="color:var(--mut)">${dataBR(t.data)} · ${esc(t.cat)} · ${brl(t.valor)} por pessoa</div>
    <div class="prog"><i style="width:${Math.min(100,t.ins/t.max*100)}%"></i></div>
@@ -1106,7 +1218,7 @@ async function posLogin(){MODO='nuvem';GATE='carregando';render();await listarAr
   if(a)return carregarArena(a);GATE=MINHAS.length&&!ok.length?'pendente':'arenas';render()}
 function entrarLocal(){MODO='local';PAPEL='dono';try{localStorage.setItem('arenatotal_modo','local')}catch(e){}try{S=Object.assign(vazio(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=vazio()}try{S.imp=JSON.parse(localStorage.getItem('arenatotal_imp'))||S.imp}catch(e){}GATE='';if(!S.ex&&!(S.reservas||[]).length&&!(S.alunos||[]).length){carregaExemplos();return}render()}
 async function sair(){try{localStorage.removeItem('arenatotal_modo');localStorage.removeItem('arenatotal_ultima')}catch(e){}if(CANAL&&SB)SB.removeChannel(CANAL);CANAL=null;ARENA=null;PAPEL=null;fecha();if(USER&&SB){await SB.auth.signOut()}USER=null;MODO=null;GATE='login';render()}
-function logoBig(){return `<div class="logo" style="width:88px;height:88px;border-radius:24px;margin:0 auto"><img src="icon-192.png" alt="" width="88" height="88"></div>`}
+function logoBig(){return `<img class="logoBig" src="icon-512.png" alt="Arena Total" width="118" height="118">`}
 function telaGate(){
   if(GATE==='carregando')return `<div class="gate"><div>${logoBig()}<p class="s" style="color:var(--mut);margin-top:14px">Abrindo o Arena Total…</p></div></div>`;
   if(GATE==='login')return `<div class="gate"><div class="gbox">${logoBig()}<h1 style="font-size:32px;margin:14px 0 6px">Arena Total</h1><p style="color:var(--mut);margin:0 0 18px">Reservas, aulas, mensalidades, caixa e bar da sua arena, no celular e no computador.</p>
@@ -1190,7 +1302,7 @@ function render(){
   const T=TABS.find(t=>t.id===tab);
   document.documentElement.style.setProperty('--c',T.cor);
   $('arenaNome').textContent=S.arena;
-  $('hoje').textContent=(MODO==='local'?'Modo teste · ':PAPEL&&PAPEL!=='dono'?PAPEIS[PAPEL]+' · ':'')+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  $('hoje').textContent=(MODO==='local'?'Modo teste · ':PAPEL&&PAPEL!=='dono'?PAPEIS[PAPEL]+' · ':'')+new Date().toLocaleDateString('pt-BR',{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');
   $('aIc').innerHTML=svg(T.id,20);$('aTt').textContent=T.nome;$('aSub').textContent=T.sub;
   $('main').innerHTML=(tab==='inicio'?cardInst():'')+bannerEx()+V[tab]();
   $('nav').style.gridTemplateColumns='repeat('+TV.length+',minmax(0,1fr))';$('nav').innerHTML=TV.map(t=>`<button class="${t.id===tab?'on':''}" style="--tc:${t.cor}" data-tab="${t.id}" aria-label="${t.nome}">${svg(t.id,22)}<span>${t.nome}</span></button>`).join('');
